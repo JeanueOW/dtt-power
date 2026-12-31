@@ -1,0 +1,88 @@
+<Window x:Class="DttPower.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="440" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Language="zh-CN" UseLayoutRounding="True">
+
+    <Window.Resources>
+        <Style x:Key="Small" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Number" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="20,12,20,20">
+
+        <!-- 实时功耗 -->
+        <Grid Margin="4,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="1.3*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="CPU" Style="{StaticResource Small}" />
+                <TextBlock x:Name="CpuText" Text="—" Style="{StaticResource Number}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="GpuLabel" Text="显卡" Style="{StaticResource Small}" />
+                <TextBlock x:Name="GpuText" Text="—" Style="{StaticResource Number}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="CPU + 显卡" Style="{StaticResource Small}" ToolTip="实时合计不含屏幕、主板等用电。" />
+                <TextBlock x:Name="TotalText" Text="—" Style="{StaticResource Number}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 上限 -->
+        <Border Margin="0,16,0,0" Padding="16,12,16,16" CornerRadius="8" BorderThickness="1"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock x:Name="LimitText" DockPanel.Dock="Right" Style="{StaticResource Number}" />
+                    <TextBlock Text="显卡满载时的 CPU 上限" VerticalAlignment="Center" />
+                </DockPanel>
+                <Slider x:Name="Limit" Margin="0,8,0,0"
+                        TickFrequency="5" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="5"
+                        IsMoveToPointEnabled="True" AutomationProperties.Name="CPU 功耗上限" />
+                <DockPanel>
+                    <TextBlock x:Name="MaxText" DockPanel.Dock="Right" Style="{StaticResource Small}" />
+                    <TextBlock x:Name="MinText" Style="{StaticResource Small}" />
+                </DockPanel>
+                <Border Margin="0,12,0,10" BorderThickness="0,1,0,0"
+                        BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                <DockPanel>
+                    <TextBlock x:Name="BudgetText" DockPanel.Dock="Right" FontWeight="SemiBold" />
+                    <TextBlock Text="两项上限合计" />
+                </DockPanel>
+                <DockPanel Margin="0,4,0,0" ToolTip="驱动目标按本机实测基准估算，实际功耗受负载、散热和供电影响。">
+                    <TextBlock x:Name="TargetText" DockPanel.Dock="Right" />
+                    <TextBlock Text="NVIDIA 合计目标" />
+                </DockPanel>
+                <TextBlock Text="显卡达到 65°C 后切换到所选 CPU 上限，默认 65 W。"
+                           Margin="0,10,0,0" Style="{StaticResource Small}" />
+            </StackPanel>
+        </Border>
+
+        <!-- 操作 -->
+        <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="ApplyButton" HorizontalAlignment="Stretch" Style="{DynamicResource AccentButtonStyle}" />
+            <Button x:Name="RestoreButton" Grid.Column="1" Margin="8,0,0,0" Padding="20,6" Content="恢复默认" />
+        </Grid>
+
+        <!-- 结果 -->
+        <ProgressBar x:Name="Busy" Margin="0,12,0,0" IsIndeterminate="True" />
+        <TextBlock x:Name="StatusText" Margin="0,8,0,0" TextWrapping="Wrap" />
+        <TextBlock x:Name="NoteText" Margin="0,4,0,0" MinHeight="18" Style="{StaticResource Small}" />
+    </StackPanel>
+</Window>

@@ -1,0 +1,27 @@
+# 构建产物与编辑器缓存
+bin/
+obj/
+artifacts/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+*.exe
+*.dll
+*.zip
+
+# 系统备份、机型原始数据和测试日志只保留在本机
+backup/
+*.dv
+*.backup
+*.bin
+*.aml
+*.etl
+*.log
+*.dmp
+*.reg
+*.pfx
+*.snk
+.env
+.env.*
